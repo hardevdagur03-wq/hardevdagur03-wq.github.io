@@ -410,7 +410,7 @@
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
         }
 
@@ -431,8 +431,324 @@
             box-shadow: var(--card-shadow-hover);
         }
 
+        /* Flagship Featured Live Dashboard Card */
+        .project-card-featured {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+            gap: 32px;
+            align-items: stretch;
+        }
+
+        .project-card-featured:hover {
+            transform: translateY(-2px);
+        }
+
+        .featured-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(52, 199, 89, 0.12);
+            color: #1f8f3d;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        [data-theme="dark"] .live-pill {
+            background: rgba(48, 209, 88, 0.16);
+            color: #30d158;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34c759;
+            box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.7);
+            animation: livePulse 2s infinite;
+        }
+
+        @keyframes livePulse {
+            0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.6); }
+            70% { box-shadow: 0 0 0 6px rgba(52, 199, 89, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
+        }
+
+        .mini-kpis {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin: 16px 0 20px;
+        }
+
+        .mini-kpi {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+        }
+
+        .mini-kpi strong {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .mini-kpi span {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Embedded Live Dashboard Frame */
+        .dashboard-frame {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            min-height: 460px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .dashboard-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 14px;
+            background: var(--bg-page);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .toolbar-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toolbar-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .toolbar-btn:hover {
+            border-color: var(--apple-blue);
+            color: var(--apple-blue);
+            background: var(--apple-blue-bg);
+        }
+
+        .toolbar-btn-primary {
+            background: var(--apple-blue);
+            border-color: var(--apple-blue);
+            color: #ffffff;
+        }
+
+        .toolbar-btn-primary:hover {
+            background: var(--apple-blue-hover);
+            color: #ffffff;
+        }
+
+        .dashboard-viewport {
+            position: relative;
+            flex: 1;
+            min-height: 410px;
+            background: #ffffff;
+        }
+
+        .dashboard-viewport iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .dashboard-caption {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            background: var(--bg-page);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .dashboard-caption a {
+            color: var(--apple-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Secondary Card Visual Previews */
+        .preview-box {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .preview-tabs {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 8px 10px;
+            background: var(--bg-page);
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+
+        .preview-tab-group {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .preview-tab {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .preview-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .preview-tab.active {
+            background: var(--bg-card);
+            color: var(--apple-blue);
+            border-color: var(--border-color);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .preview-image-wrap {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #0f172a;
+            cursor: zoom-in;
+            overflow: hidden;
+        }
+
+        .preview-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .preview-image-wrap:hover img {
+            transform: scale(1.02);
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(29, 29, 31, 0.78);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            pointer-events: none;
+        }
+
+        /* Pipeline Visual Flow for Matrix Production Card */
+        .pipeline-preview {
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pipeline-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .pipeline-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .pipeline-node {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .pipeline-node strong {
+            display: block;
+            font-size: 12px;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .pipeline-node span {
+            font-size: 10px;
+            color: var(--apple-blue);
+            font-weight: 600;
+        }
+
         .project-top {
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .project-eyebrow {
@@ -478,7 +794,7 @@
 
         .project-bullets {
             list-style: none;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .project-bullets li {
@@ -504,10 +820,19 @@
             color: var(--text-primary);
         }
 
+        .project-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
         .project-footer a {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             font-size: 13px;
             font-weight: 600;
             color: var(--apple-blue);
@@ -518,6 +843,75 @@
         .project-footer a:hover {
             color: var(--apple-blue-hover);
             transform: translateX(2px);
+        }
+
+        /* Fullscreen Dashboard & Lightbox Modal */
+        .dashboard-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .dashboard-modal.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            width: min(1240px, 100%);
+            height: min(88vh, 840px);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            background: var(--bg-page);
+            border-bottom: 1px solid var(--border-color);
+            gap: 12px;
+        }
+
+        .modal-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            flex: 1;
+            position: relative;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+        }
+
+        .modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .modal-body img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            background: #0f172a;
         }
 
         /* Professional Experience (Bento Grid) */
@@ -749,6 +1143,15 @@
         }
 
         /* Responsive Breakpoints */
+        @media (max-width: 920px) {
+            .project-card-featured {
+                grid-template-columns: 1fr;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
@@ -758,6 +1161,18 @@
             }
             .metric-card, .project-card, .exp-card, .spec-card {
                 padding: 24px;
+            }
+            .mini-kpis {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .pipeline-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .dashboard-frame {
+                min-height: 360px;
+            }
+            .dashboard-viewport {
+                min-height: 320px;
             }
             .hero-actions {
                 flex-direction: column;
@@ -932,82 +1347,181 @@
         <!-- Featured Projects Showcase Cards -->
         <section id="projects" class="projects-section">
             <div class="section-header">
-                <div class="section-eyebrow">Case Studies</div>
-                <h2 class="section-title">The Latest Work. <span class="section-title-muted">Analytics, Pipelines &amp; Strategy.</span></h2>
+                <div class="section-eyebrow">Case Studies &amp; Live Dashboards</div>
+                <h2 class="section-title">The Latest Work. <span class="section-title-muted">Analytics, Pipelines &amp; Live BI.</span></h2>
             </div>
 
             <div class="projects-grid">
-                <!-- Case Study 1 -->
+                <!-- Flagship Case Study: Google Play Store Analytics with Live Looker Studio Embed -->
+                <article class="project-card project-card-featured">
+                    <div class="featured-content">
+                        <div>
+                            <span class="live-pill"><span class="live-dot"></span> Live Interactive Dashboard</span>
+                            <div class="project-eyebrow">Python &bull; Google BigQuery &bull; Looker Studio</div>
+                            <h3>Google Play Store Analytics &amp; Monetization BI</h3>
+                            <div class="project-tags">
+                                <span class="project-tag">Python (Pandas / NumPy)</span>
+                                <span class="project-tag">Google BigQuery SQL</span>
+                                <span class="project-tag">Google Sheets</span>
+                                <span class="project-tag">Looker Studio</span>
+                            </div>
+                            <p class="project-desc">
+                                End-to-end analytics pipeline transforming raw Google Play Store marketplace data into a 5-page interactive Looker Studio dashboard covering Executive KPIs, Category Performance, Ratings &amp; Reviews, User Adoption, and Monetization Strategy.
+                            </p>
+
+                            <div class="mini-kpis">
+                                <div class="mini-kpi">
+                                    <strong>10,356</strong>
+                                    <span>Clean Apps</span>
+                                </div>
+                                <div class="mini-kpi">
+                                    <strong>33</strong>
+                                    <span>Categories</span>
+                                </div>
+                                <div class="mini-kpi">
+                                    <strong>146.6B+</strong>
+                                    <span>Total Installs</span>
+                                </div>
+                                <div class="mini-kpi">
+                                    <strong>4.20 ★</strong>
+                                    <span>Avg Rating</span>
+                                </div>
+                            </div>
+
+                            <ul class="project-bullets">
+                                <li>Cleaned 10,841+ apps and 64K+ user reviews in Python, standardizing metrics into <strong>10,356 analysis-ready records</strong>.</li>
+                                <li>Engineered features (Price Bands, Install Buckets, Revenue Opportunity Score) and authored modular <strong>BigQuery SQL</strong> queries (CTEs, window functions, rankings).</li>
+                                <li>Built a <strong>5-page Looker Studio dashboard</strong> enabling interactive filtering across pricing, ratings, and category adoption.</li>
+                            </ul>
+                        </div>
+
+                        <div class="project-footer">
+                            <a href="https://datastudio.google.com/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F" target="_blank" rel="noopener">Open Live Dashboard &nearr;</a>
+                            <a href="https://github.com/hardevdagur03-wq/google-play-store-analytics" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+                            <a href="https://github.com/hardevdagur03-wq/google-play-store-analytics/blob/main/dashboard/Google_Play_Store_Analytics_Dashboard.pdf" target="_blank" rel="noopener">Dashboard PDF &darr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Live Looker Studio Dashboard Embed -->
+                    <div class="dashboard-frame">
+                        <div class="dashboard-toolbar">
+                            <span class="toolbar-title">
+                                <span class="live-dot"></span>
+                                Looker Studio &mdash; Google Play Store Analytics (5 Pages)
+                            </span>
+                            <div class="toolbar-actions">
+                                <button type="button" class="toolbar-btn toolbar-btn-primary" id="expandPlayStoreBtn">Expand Fullscreen</button>
+                                <a class="toolbar-btn" href="https://datastudio.google.com/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F" target="_blank" rel="noopener">Open Tab &nearr;</a>
+                            </div>
+                        </div>
+                        <div class="dashboard-viewport">
+                            <iframe
+                                src="https://lookerstudio.google.com/embed/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F"
+                                title="Google Play Store Analytics Live Looker Studio Dashboard"
+                                loading="lazy"
+                                allowfullscreen
+                                sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+                            </iframe>
+                        </div>
+                        <div class="dashboard-caption">
+                            <span>Interactive report &mdash; use page navigation &amp; filters directly inside the frame.</span>
+                            <a href="https://datastudio.google.com/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F" target="_blank" rel="noopener">Not loading? Open directly &nearr;</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case Study 2: EuroTrust Bank Customer Churn Analysis with Interactive 3-Page Power BI Preview -->
                 <article class="project-card">
                     <div class="project-top">
-                        <div class="project-eyebrow">Power BI &bull; DAX &bull; SQL</div>
+                        <div class="project-eyebrow">Power BI &bull; DAX &bull; SQL &bull; Excel</div>
                         <h3>EuroTrust Bank Customer Churn Analysis</h3>
                         <div class="project-tags">
-                            <span class="project-tag">Power BI</span>
+                            <span class="project-tag">Power BI (3 Pages)</span>
                             <span class="project-tag">DAX Measures</span>
                             <span class="project-tag">SQL</span>
                             <span class="project-tag">Excel</span>
                         </div>
-                        <p class="project-desc">
-                            End-to-end customer retention analysis across 10,000+ banking records to pinpoint regional churn drivers and risk factors.
-                        </p>
-                        <ul class="project-bullets">
-                            <li>Analyzed 10,000 records identifying a <strong>20.37% churn rate</strong> (2,037 customers) and <strong>185.59M in balances</strong> held by churned customers.</li>
-                            <li>Discovered that customers with 4 products churned at <strong>100% vs 7.58%</strong> for 2-product customers, proposing targeted bundle strategies.</li>
-                            <li>Designed a dynamic 3-page Power BI dashboard with custom DAX KPIs tracking churn risk by region, age, and product count.</li>
-                        </ul>
-                    </div>
-                    <div class="project-footer">
-                        <a href="https://github.com/hardevdagur03-wq" target="_blank" rel="noopener">Explore Case Study on GitHub &rarr;</a>
-                    </div>
-                </article>
 
-                <!-- Case Study 2 -->
-                <article class="project-card">
-                    <div class="project-top">
-                        <div class="project-eyebrow">Python &bull; BigQuery &bull; Power BI</div>
-                        <h3>Google Play Store App Monetization Analytics</h3>
-                        <div class="project-tags">
-                            <span class="project-tag">Python (Pandas/NumPy)</span>
-                            <span class="project-tag">BigQuery SQL</span>
-                            <span class="project-tag">Power BI</span>
+                        <div class="preview-box" id="eurotrustPreview">
+                            <div class="preview-tabs">
+                                <div class="preview-tab-group" role="tablist" aria-label="EuroTrust Dashboard Pages">
+                                    <button type="button" class="preview-tab active" data-img="https://raw.githubusercontent.com/hardevdagur03-wq/eurotrust-churn-analysis/main/IMAGE/dashboard_overview.png.png" data-label="EuroTrust Bank — Executive Overview">Overview</button>
+                                    <button type="button" class="preview-tab" data-img="https://raw.githubusercontent.com/hardevdagur03-wq/eurotrust-churn-analysis/main/IMAGE/behavior_analysis.png.png" data-label="EuroTrust Bank — Behavior Analysis">Behavior</button>
+                                    <button type="button" class="preview-tab" data-img="https://raw.githubusercontent.com/hardevdagur03-wq/eurotrust-churn-analysis/main/IMAGE/risk_analysis.png.png" data-label="EuroTrust Bank — Risk Analysis">Risk</button>
+                                </div>
+                                <button type="button" class="toolbar-btn" id="zoomEurotrustBtn">Zoom</button>
+                            </div>
+                            <div class="preview-image-wrap" id="eurotrustImgWrap" title="Click to inspect full-size dashboard">
+                                <img id="eurotrustImg" src="https://raw.githubusercontent.com/hardevdagur03-wq/eurotrust-churn-analysis/main/IMAGE/dashboard_overview.png.png" alt="EuroTrust Bank Power BI Dashboard Preview" loading="lazy">
+                                <span class="zoom-hint">Click to Expand</span>
+                            </div>
                         </div>
+
                         <p class="project-desc">
-                            Cleaned and analyzed 10,841+ apps and 64,000+ user reviews across 33 categories (146.6B+ total installs) to evaluate app market viability.
+                            End-to-end customer retention analysis across 10,000+ banking records in Germany, France, and Spain to pinpoint churn drivers and revenue at risk.
                         </p>
                         <ul class="project-bullets">
-                            <li>Produced <strong>10,356 analysis-ready records</strong> through structured Python data cleaning and wrangling routines.</li>
-                            <li>Performed comprehensive EDA and BigQuery SQL queries on ratings, pricing bands, installs, and user sentiments.</li>
-                            <li>Engineered key categorical features and built a <strong>5-page Power BI dashboard</strong> delivering 40+ monetization insights.</li>
+                            <li>Identified a <strong>20.37% churn rate</strong> (2,037 customers) and <strong>185.59M in balances</strong> held by churned customers.</li>
+                            <li>Uncovered a 4-product churn anomaly (<strong>100% churn vs 7.58%</strong> for 2-product holders), proposing targeted retention bundles.</li>
+                            <li>Built a 3-page interactive Power BI dashboard with custom DAX KPIs tracking churn risk by region, age, and product count.</li>
                         </ul>
                     </div>
                     <div class="project-footer">
-                        <a href="https://github.com/hardevdagur03-wq" target="_blank" rel="noopener">Explore Case Study on GitHub &rarr;</a>
+                        <a href="https://github.com/hardevdagur03-wq/eurotrust-churn-analysis" target="_blank" rel="noopener">GitHub Repo &amp; PBIX &rarr;</a>
+                        <a href="https://github.com/hardevdagur03-wq/eurotrust-churn-analysis#readme" target="_blank" rel="noopener">Read Case Study &rarr;</a>
                     </div>
                 </article>
 
-                <!-- Case Study 3 -->
+                <!-- Case Study 3: Automated YouTube & SEO Intelligence Pipeline -->
                 <article class="project-card">
                     <div class="project-top">
                         <div class="project-eyebrow">Python &bull; Scrapy &bull; LLM Workflows</div>
                         <h3>Automated YouTube &amp; SEO Intelligence Pipeline</h3>
                         <div class="project-tags">
                             <span class="project-tag">Python</span>
-                            <span class="project-tag">BeautifulSoup / Scrapy</span>
-                            <span class="project-tag">Google Sheets API</span>
-                            <span class="project-tag">Claude / LLMs</span>
+                            <span class="project-tag">BeautifulSoup / Selenium</span>
+                            <span class="project-tag">Scrapy</span>
+                            <span class="project-tag">Sheets API + Claude</span>
                         </div>
+
+                        <div class="preview-box">
+                            <div class="pipeline-preview">
+                                <div class="pipeline-header-bar">
+                                    <span>Production Architecture &bull; Matrix Education</span>
+                                    <span>90%+ Time Saved</span>
+                                </div>
+                                <div class="pipeline-steps">
+                                    <div class="pipeline-node">
+                                        <strong>1. Scrape</strong>
+                                        <span>YT &amp; Web</span>
+                                    </div>
+                                    <div class="pipeline-node">
+                                        <strong>2. Clean</strong>
+                                        <span>Pandas ETL</span>
+                                    </div>
+                                    <div class="pipeline-node">
+                                        <strong>3. Sync</strong>
+                                        <span>Sheets API</span>
+                                    </div>
+                                    <div class="pipeline-node">
+                                        <strong>4. Synthesize</strong>
+                                        <span>Claude LLM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <p class="project-desc">
-                            Production internal tools engineered at Matrix Education to automate competitor intelligence, metadata scraping, and SEO reporting.
+                            Production internal workflows engineered at Matrix Education to automate competitor intelligence, SEO data validation, and weekly executive reporting.
                         </p>
                         <ul class="project-bullets">
-                            <li>Reduced weekly manager reporting time from <strong>8 hours to under 30 minutes</strong> (over 90% time saved).</li>
-                            <li>Automated competitor transcript and video tracking across <strong>5+ YouTube channels</strong> and content sources.</li>
-                            <li>Integrated LLM workflows (Claude / Codex) to synthesize raw scrapes into reports powering <strong>15+ data-driven blog posts/month</strong>.</li>
+                            <li>Reduced weekly manager reporting time from <strong>8 hours to under 30 minutes</strong> (30+ hours saved monthly).</li>
+                            <li>Automated competitor video and transcript tracking across <strong>5+ YouTube channels</strong> and web sources.</li>
+                            <li>Integrated Claude LLM workflows to transform raw scrapes into actionable briefs for <strong>15+ data-driven blog posts/month</strong>.</li>
                         </ul>
                     </div>
                     <div class="project-footer">
-                        <a href="https://github.com/hardevdagur03-wq" target="_blank" rel="noopener">Explore Case Study on GitHub &rarr;</a>
+                        <a href="https://github.com/hardevdagur03-wq" target="_blank" rel="noopener">Explore GitHub Profile &rarr;</a>
                     </div>
                 </article>
             </div>
@@ -1113,7 +1627,21 @@
         </div>
     </footer>
 
-    <!-- Theme Toggle & Micro-Interactions Script -->
+    <!-- Fullscreen Dashboard & Lightbox Modal -->
+    <div class="dashboard-modal" id="dashboardModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <span class="modal-title" id="modalTitle">Live Dashboard</span>
+                <div class="toolbar-actions">
+                    <a id="modalExternalLink" class="toolbar-btn" href="#" target="_blank" rel="noopener">Open in New Tab &nearr;</a>
+                    <button type="button" class="toolbar-btn toolbar-btn-primary" id="closeModalBtn">Close &times;</button>
+                </div>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle & Interactive Dashboard Script -->
     <script>
         (function() {
             const toggleBtn = document.getElementById('themeToggle');
@@ -1136,12 +1664,9 @@
                 }
             }
             
-            // Initial apply: default to Apple Store authentic light (#f5f5f7), or user saved
             if (savedTheme) {
                 applyTheme(savedTheme);
             } else if (prefersDark) {
-                // If user's OS is explicitly in dark mode, we can honor or default to light
-                // Defaulting to authentic Apple Store light as primary:
                 applyTheme('light');
             } else {
                 applyTheme('light');
@@ -1153,6 +1678,91 @@
                 applyTheme(newTheme);
                 localStorage.setItem('apple_portfolio_theme', newTheme);
             });
+
+            // Modal & Live Dashboard Lightbox
+            const modal = document.getElementById('dashboardModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const modalExternalLink = document.getElementById('modalExternalLink');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            function openModal(type, src, title, externalUrl) {
+                modalTitle.textContent = title;
+                modalExternalLink.href = externalUrl || src;
+                modalBody.innerHTML = '';
+
+                if (type === 'iframe') {
+                    const frame = document.createElement('iframe');
+                    frame.src = src;
+                    frame.title = title;
+                    frame.allowFullscreen = true;
+                    frame.setAttribute('sandbox', 'allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+                    modalBody.appendChild(frame);
+                } else {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = title;
+                    modalBody.appendChild(img);
+                }
+
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('open');
+                modalBody.innerHTML = '';
+                document.body.style.overflow = '';
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+            });
+
+            // Google Play Store Fullscreen Trigger
+            const expandPlayStoreBtn = document.getElementById('expandPlayStoreBtn');
+            if (expandPlayStoreBtn) {
+                expandPlayStoreBtn.addEventListener('click', function() {
+                    openModal(
+                        'iframe',
+                        'https://lookerstudio.google.com/embed/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F',
+                        'Google Play Store Analytics — Live Looker Studio Dashboard',
+                        'https://datastudio.google.com/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F'
+                    );
+                });
+            }
+
+            // EuroTrust Bank 3-Page Screenshot Switcher + Zoom
+            const eurotrustImg = document.getElementById('eurotrustImg');
+            const eurotrustImgWrap = document.getElementById('eurotrustImgWrap');
+            const zoomEurotrustBtn = document.getElementById('zoomEurotrustBtn');
+            const eurotrustTabs = document.querySelectorAll('#eurotrustPreview .preview-tab');
+            let activeEurotrustLabel = 'EuroTrust Bank — Executive Overview';
+
+            eurotrustTabs.forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    eurotrustTabs.forEach(function(t) { t.classList.remove('active'); });
+                    tab.classList.add('active');
+                    eurotrustImg.src = tab.getAttribute('data-img');
+                    activeEurotrustLabel = tab.getAttribute('data-label');
+                });
+            });
+
+            function openEurotrustModal() {
+                openModal(
+                    'image',
+                    eurotrustImg.src,
+                    activeEurotrustLabel,
+                    'https://github.com/hardevdagur03-wq/eurotrust-churn-analysis'
+                );
+            }
+
+            if (eurotrustImgWrap) eurotrustImgWrap.addEventListener('click', openEurotrustModal);
+            if (zoomEurotrustBtn) zoomEurotrustBtn.addEventListener('click', openEurotrustModal);
         })();
     </script>
 </body>
