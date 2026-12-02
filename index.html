@@ -441,7 +441,8 @@
         }
 
         .project-card-featured:hover {
-            transform: translateY(-2px);
+            transform: none;
+            box-shadow: var(--card-shadow);
         }
 
         .featured-content {
@@ -589,6 +590,19 @@
             flex: 1;
             min-height: 410px;
             background: #ffffff;
+            overflow: hidden;
+        }
+
+        .dashboard-viewport img {
+            width: 100%;
+            height: 100%;
+            max-height: 460px;
+            object-fit: contain;
+            object-position: top center;
+            display: block;
+            cursor: zoom-in;
+            background: #ffffff;
+            transition: opacity 0.2s ease;
         }
 
         .dashboard-viewport iframe {
@@ -876,6 +890,8 @@
         }
 
         .modal-header {
+            position: relative;
+            z-index: 20;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -894,11 +910,12 @@
         .modal-body {
             flex: 1;
             position: relative;
+            z-index: 1;
             background: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: auto;
+            overflow: hidden;
         }
 
         .modal-body iframe {
@@ -1402,30 +1419,29 @@
                         </div>
                     </div>
 
-                    <!-- Live Looker Studio Dashboard Embed -->
-                    <div class="dashboard-frame">
+                    <!-- Interactive 5-Page Looker Studio Showcase + On-Demand Live Embed -->
+                    <div class="dashboard-frame" id="playStoreShowcase">
                         <div class="dashboard-toolbar">
-                            <span class="toolbar-title">
-                                <span class="live-dot"></span>
-                                Looker Studio &mdash; Google Play Store Analytics (5 Pages)
-                            </span>
+                            <div class="preview-tab-group" role="tablist" aria-label="Google Play Store Dashboard Pages">
+                                <button type="button" class="preview-tab active" data-img="assets/play-store/page_1.png" data-label="Google Play Store — Executive Dashboard">Executive</button>
+                                <button type="button" class="preview-tab" data-img="assets/play-store/page_2.png" data-label="Google Play Store — Category Performance">Categories</button>
+                                <button type="button" class="preview-tab" data-img="assets/play-store/page_3.png" data-label="Google Play Store — Ratings &amp; Reviews">Ratings</button>
+                                <button type="button" class="preview-tab" data-img="assets/play-store/page_4.png" data-label="Google Play Store — User Adoption">Adoption</button>
+                                <button type="button" class="preview-tab" data-img="assets/play-store/page_5.png" data-label="Google Play Store — Pricing &amp; Monetization">Pricing</button>
+                            </div>
                             <div class="toolbar-actions">
-                                <button type="button" class="toolbar-btn toolbar-btn-primary" id="expandPlayStoreBtn">Expand Fullscreen</button>
-                                <a class="toolbar-btn" href="https://datastudio.google.com/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F" target="_blank" rel="noopener">Open Tab &nearr;</a>
+                                <button type="button" class="toolbar-btn" id="togglePlayStoreEmbedBtn" title="Switch between 5-page dashboard preview and live Looker Studio iframe">Live Embed</button>
+                                <button type="button" class="toolbar-btn" id="expandPlayStoreBtn">Fullscreen</button>
+                                <a class="toolbar-btn toolbar-btn-primary" href="https://datastudio.google.com/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F" target="_blank" rel="noopener">Open Live &nearr;</a>
                             </div>
                         </div>
-                        <div class="dashboard-viewport">
-                            <iframe
-                                src="https://lookerstudio.google.com/embed/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F"
-                                title="Google Play Store Analytics Live Looker Studio Dashboard"
-                                loading="lazy"
-                                allowfullscreen
-                                sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
-                            </iframe>
+                        <div class="dashboard-viewport" id="playStoreViewport">
+                            <img id="playStoreImg" src="assets/play-store/page_1.png" alt="Google Play Store Looker Studio Executive Dashboard" loading="lazy">
+                            <span class="zoom-hint" id="playStoreZoomHint">Click to Expand</span>
                         </div>
                         <div class="dashboard-caption">
-                            <span>Interactive report &mdash; use page navigation &amp; filters directly inside the frame.</span>
-                            <a href="https://datastudio.google.com/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F" target="_blank" rel="noopener">Not loading? Open directly &nearr;</a>
+                            <span>5-Page Looker Studio Report &mdash; switch tabs to preview every page or click Open Live.</span>
+                            <a href="https://datastudio.google.com/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F" target="_blank" rel="noopener">Open in Looker Studio &nearr;</a>
                         </div>
                     </div>
                 </article>
@@ -1715,7 +1731,10 @@
                 document.body.style.overflow = '';
             }
 
-            closeModalBtn.addEventListener('click', closeModal);
+            closeModalBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeModal();
+            });
             modal.addEventListener('click', function(e) {
                 if (e.target === modal) closeModal();
             });
@@ -1723,18 +1742,72 @@
                 if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
             });
 
-            // Google Play Store Fullscreen Trigger
+            // Google Play Store 5-Page Switcher, On-Demand Live Embed & Fullscreen
+            const playStoreViewport = document.getElementById('playStoreViewport');
+            const playStoreImg = document.getElementById('playStoreImg');
+            const playStoreZoomHint = document.getElementById('playStoreZoomHint');
+            const playStoreTabs = document.querySelectorAll('#playStoreShowcase .preview-tab');
+            const togglePlayStoreEmbedBtn = document.getElementById('togglePlayStoreEmbedBtn');
             const expandPlayStoreBtn = document.getElementById('expandPlayStoreBtn');
-            if (expandPlayStoreBtn) {
-                expandPlayStoreBtn.addEventListener('click', function() {
-                    openModal(
-                        'iframe',
-                        'https://lookerstudio.google.com/embed/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F',
-                        'Google Play Store Analytics — Live Looker Studio Dashboard',
-                        'https://datastudio.google.com/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F'
-                    );
+            const lookerEmbedUrl = 'https://lookerstudio.google.com/embed/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F';
+            const lookerLiveUrl = 'https://datastudio.google.com/reporting/40843a3a-ba93-4fc9-bd78-b8bfafd66011/page/xM74F';
+            let activePlayStoreSrc = 'assets/play-store/page_1.png';
+            let activePlayStoreLabel = 'Google Play Store — Executive Dashboard';
+            let isPlayStoreEmbedActive = false;
+
+            function showPlayStoreImageMode() {
+                isPlayStoreEmbedActive = false;
+                if (togglePlayStoreEmbedBtn) {
+                    togglePlayStoreEmbedBtn.textContent = 'Live Embed';
+                    togglePlayStoreEmbedBtn.classList.remove('toolbar-btn-primary');
+                }
+                const existingIframe = playStoreViewport.querySelector('iframe');
+                if (existingIframe) existingIframe.remove();
+                playStoreImg.style.display = 'block';
+                if (playStoreZoomHint) playStoreZoomHint.style.display = 'inline-block';
+            }
+
+            playStoreTabs.forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    playStoreTabs.forEach(function(t) { t.classList.remove('active'); });
+                    tab.classList.add('active');
+                    activePlayStoreSrc = tab.getAttribute('data-img');
+                    activePlayStoreLabel = tab.getAttribute('data-label');
+                    playStoreImg.src = activePlayStoreSrc;
+                    showPlayStoreImageMode();
+                });
+            });
+
+            if (togglePlayStoreEmbedBtn) {
+                togglePlayStoreEmbedBtn.addEventListener('click', function() {
+                    if (isPlayStoreEmbedActive) {
+                        showPlayStoreImageMode();
+                    } else {
+                        isPlayStoreEmbedActive = true;
+                        togglePlayStoreEmbedBtn.textContent = 'Show Preview';
+                        togglePlayStoreEmbedBtn.classList.add('toolbar-btn-primary');
+                        playStoreImg.style.display = 'none';
+                        if (playStoreZoomHint) playStoreZoomHint.style.display = 'none';
+                        const frame = document.createElement('iframe');
+                        frame.src = lookerEmbedUrl;
+                        frame.title = 'Google Play Store Analytics Live Looker Studio Dashboard';
+                        frame.allowFullscreen = true;
+                        frame.setAttribute('sandbox', 'allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+                        playStoreViewport.appendChild(frame);
+                    }
                 });
             }
+
+            function openPlayStoreModal() {
+                if (isPlayStoreEmbedActive) {
+                    openModal('iframe', lookerEmbedUrl, 'Google Play Store Analytics — Live Looker Studio Dashboard', lookerLiveUrl);
+                } else {
+                    openModal('image', activePlayStoreSrc, activePlayStoreLabel, lookerLiveUrl);
+                }
+            }
+
+            if (expandPlayStoreBtn) expandPlayStoreBtn.addEventListener('click', openPlayStoreModal);
+            if (playStoreImg) playStoreImg.addEventListener('click', openPlayStoreModal);
 
             // EuroTrust Bank 3-Page Screenshot Switcher + Zoom
             const eurotrustImg = document.getElementById('eurotrustImg');
